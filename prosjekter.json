@@ -38,11 +38,27 @@
     "år": 2026
   },
   {
+    "id": "2026_Handle With Care",
+    "cover": "prosjekter/2026_Handle%20With%20Care/Binder2.pdf_Side_084.jpg",
+    "bilder": [
+      "prosjekter/2026_Handle%20With%20Care/Binder2.pdf_Side_084.jpg",
+      "prosjekter/2026_Handle%20With%20Care/FURNISHED_1-1.jpg",
+      "prosjekter/2026_Handle%20With%20Care/ILLU_UTENFOR.jpg",
+      "prosjekter/2026_Handle%20With%20Care/IMG_3609.JPG",
+      "prosjekter/2026_Handle%20With%20Care/PROGRAM%20A1-1.jpg"
+    ],
+    "tittel": "Handle With Care",
+    "kategori": "Diplomprosjekt",
+    "år": 2026
+  },
+  {
     "id": "2025_Tabuno",
     "cover": "prosjekter/2025_Tabuno/AW_08924.jpg",
     "bilder": [
       "prosjekter/2025_Tabuno/AW_08924.jpg",
-      "prosjekter/2025_Tabuno/AW_08961.jpg"
+      "prosjekter/2025_Tabuno/AW_08961.jpg",
+      "prosjekter/2025_Tabuno/TABUNO_2D_BK_03-1.jpg",
+      "prosjekter/2025_Tabuno/TABUNO_PLAN-1.jpg"
     ],
     "tittel": "Tabuno",
     "kategori": "Interiør",
