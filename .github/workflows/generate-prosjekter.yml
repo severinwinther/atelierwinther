@@ -15,6 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Konverter PDF-sider til JPEG
+        run: |
+          sudo apt-get install -y poppler-utils
+          find prosjekter -type f -iname "*.pdf" | while read pdf; do
+            dir=$(dirname "$pdf")
+            base=$(basename "$pdf" .pdf)
+            echo "Konverterer: $pdf"
+            pdftoppm -jpeg -jpegopt quality=85 -r 150 "$pdf" "${dir}/${base}"
+            echo "  → $(ls ${dir}/${base}-*.jpg 2>/dev/null | wc -l) side(r)"
+          done
+
       - name: Komprimér store bilder automatisk
         run: |
           find prosjekter -type f \( -iname "*.jpg" -o -iname "*.jpeg" \) | while read img; do
