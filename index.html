@@ -23,6 +23,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--bg); color: var(--fg); }
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }   /* ingen dobbelttrykk-zoom */
+html.info-lock { overflow: hidden; }
 body {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   font-size: 13px; line-height: 1.5;
@@ -241,7 +243,14 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 
 /* ── Mobil-layout ── */
 @media (max-width: 680px) {
-  :root { --img-w: calc(100vw - 40px); --img-h: calc((100vw - 40px) * 0.68); }
+  /* Header: logo til venstre på én linje, meny til høyre */
+  header { grid-template-columns: auto 1fr; gap: 12px; padding: 0 16px; }
+  .hdr-left { display: none; }
+  .wordmark { font-size: 22px; white-space: nowrap; }
+  .nav-pill { font-size: 10px; padding: 4px 7px; }
+  .mobile-info .mi-wip { display: inline; }
+
+  :root { --img-w: calc(100vw - 40px); --img-h: calc((100vw - 40px) * 0.68); --row-gap: 14vh; }
 
   #page-studio .text-wrap,
   #page-studio .right-wrap { display: none; }
@@ -279,6 +288,14 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   .is-nav { display: none; }
   .is-title { display: none; }
   .is-fields { flex-direction: row; flex-wrap: wrap; gap: 20px; }
+
+  /* Ekte scroll: JS styrer vipping og toning direkte, uten CSS-overgang */
+  .project-images, .project-images.active {
+    opacity: 1; transition: none;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+  .images-area { touch-action: pan-y; }   /* ingen zoom på bildene */
 
   /* Fjern svart hover-boks på mobil */
   .project-images.active:hover {
@@ -477,22 +494,20 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   padding-top: 40px; border-top: 1px solid var(--line);
 }
 
-/* ── Badge ── */
-.mockup-badge {
-  position: fixed; bottom: 18px; right: 18px;
-  background: var(--fg); color: var(--bg);
-  font-size: 10px; font-weight: 500;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 5px 11px; border-radius: 2px;
-  z-index: 999; opacity: 0.5;
+/* ── Work in progress-merke ── */
+.wip {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--mid);
 }
+.mi-wip { display: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
 <!-- ── HEADER ── -->
 <header>
-  <div class="hdr-left"></div>
+  <div class="hdr-left"><span class="wip">Work in progress</span></div>
   <a class="wordmark" data-page="studio">ATELIER WINTHER</a>
   <nav>
     <a class="nav-pill" data-page="studio">Studio</a>
@@ -532,6 +547,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
       <!-- Mobil: tittel + år + pil (skjult på desktop via CSS) -->
       <div class="mobile-info" id="mobile-info">
         <span class="mi-title" id="mi-title">—</span>
+        <span class="wip mi-wip">WIP</span>
         <span class="mi-year" id="mi-year"></span>
         <button class="mi-btn" id="mi-btn">↓</button>
       </div>
@@ -616,7 +632,6 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   <div class="k-bottom">&copy; 2025 Atelier Winther</div>
 </div>
 
-<div class="mockup-badge">Work In Progress</div>
 
 <script>
 /* ── Last prosjektdata fra prosjekter.json ── */
@@ -715,6 +730,7 @@ function initStudioPage() {
     clearTimeout(fadeTimer);
     /* Lukk info-strip ved prosjektbytte */
     infoOpen = false;
+    document.documentElement.classList.remove('info-lock');
     const strip  = document.getElementById('info-strip');
     const expBtn = document.getElementById('expand-btn');
     if (strip)  strip.classList.remove('open');
@@ -814,6 +830,8 @@ function initStudioPage() {
     expBtn?.classList.toggle('open', infoOpen);
     if (expBtn) expBtn.querySelector('.arrow').textContent = infoOpen ? '↑' : '↓';
     if (miBtn)  miBtn.textContent = infoOpen ? '↑' : '↓';
+    /* lås siden bak panelet på mobil */
+    document.documentElement.classList.toggle('info-lock', infoOpen && isMobile());
   }
 
   function easeInOutQuart(t) {
@@ -877,7 +895,7 @@ function initStudioPage() {
   }
 
   window.addEventListener('wheel', e => {
-    if (currentPage !== 'studio') return;
+    if (currentPage !== 'studio' || isMobile()) return;
     e.preventDefault();
     if (animating || infoOpen) return; /* ingen prosjekt-bla mens info er åpen */
     wheelAccum += e.deltaY;
@@ -891,18 +909,85 @@ function initStudioPage() {
     }
   }, { passive: false });
 
-  window.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchend', e => {
-    if (currentPage !== 'studio' || animating || infoOpen) return;
-    const dy = touchStartY - e.changedTouches[0].clientY;
-    if (Math.abs(dy) < 30) return;
-    e.preventDefault(); /* stopp iOS momentum-scroll */
-    const dir = dy > 0 ? 1 : -1;
-    let next = activeIdx + dir;
-    if (next < 0) next = allRows.length - 1;
-    if (next >= allRows.length) next = 0;
-    goTo(next);
-  }, { passive: false });
+  /* ════════════════════════════════
+     MOBIL: ekte scroll (som wh-form.com)
+     Nettleseren eier scrollen — JS følger bare etter:
+     aktivt prosjekt, vipping/toning, og en rolig «setting»
+     mot nærmeste bilde først når fingeren har sluppet.
+  ════════════════════════════════ */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SMOOTH = reduce ? 1 : 0.16, K = reduce ? 0 : 15, PERSP = 900;
+  let tops = [], heights = [], vh = 0, sm = window.scrollY;
+  let running = false, touching = false, idle = null;
+
+  function measure() {
+    vh = window.innerHeight;
+    const y = window.scrollY;
+    allRows.forEach((r, i) => { const b = r.getBoundingClientRect(); tops[i] = b.top + y; heights[i] = b.height; });
+  }
+  const viewMid = () => (vh + HEADER_H) / 2;
+  function nearest(y) {
+    let best = 0, bd = Infinity;
+    for (let i = 0; i < allRows.length; i++) {
+      const d = Math.abs(tops[i] + heights[i] / 2 - viewMid() - y);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+  function setActive(k) {
+    if (k === activeIdx) return;
+    if (activeIdx >= 0) allRows[activeIdx].classList.remove('active');
+    allRows[k].classList.add('active');
+    activeIdx = k;
+    setPanel(PROJECTS[k % N]);
+  }
+  function render() {
+    const y = window.scrollY;
+    sm += (y - sm) * SMOOTH;
+    if (Math.abs(y - sm) < 0.1) sm = y;
+    for (let i = 0; i < allRows.length; i++) {
+      const d = (tops[i] + heights[i] / 2 - sm - viewMid()) / vh;
+      if (Math.abs(d) > 1.6) continue;            /* utenfor skjermen */
+      const rot = Math.max(-40, Math.min(40, -d * K));
+      const oy  = 50 - 50 * Math.max(-1, Math.min(1, d * 3));
+      const s = allRows[i].style;
+      s.transformOrigin = `50% ${oy.toFixed(1)}%`;
+      s.transform = `perspective(${PERSP}px) rotateX(${rot.toFixed(2)}deg)`;
+      s.opacity = (1 - Math.min(Math.abs(d) * 1.8, 0.88)).toFixed(3);
+    }
+    if (!infoOpen) setActive(nearest(y));
+    if (sm !== y) requestAnimationFrame(render); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(render); } }
+
+  /* Uendelig løkke: når scrollen hviler i første/siste sett,
+     hopp usynlig ett sett (innholdet er identisk) */
+  function wrap() {
+    const setH = tops[N] - tops[0];
+    if (activeIdx < N)            window.scrollTo({ top: window.scrollY + setH, behavior: 'instant' });
+    else if (activeIdx >= N * 2)  window.scrollTo({ top: window.scrollY - setH, behavior: 'instant' });
+    else return;
+    sm = window.scrollY;
+    setActive(nearest(window.scrollY));
+    kick();
+  }
+  function settle() {
+    if (touching || infoOpen || currentPage !== 'studio' || !isMobile()) return;
+    const y = window.scrollY, k = nearest(y);
+    const target = Math.round(tops[k] + heights[k] / 2 - viewMid());
+    if (Math.abs(target - y) > 2) window.scrollTo({ top: target, behavior: reduce ? 'instant' : 'smooth' });
+    else wrap();
+  }
+
+  window.addEventListener('scroll', () => {
+    if (currentPage !== 'studio' || !isMobile() || animating) return;
+    kick(); clearTimeout(idle); idle = setTimeout(settle, 180);
+  }, { passive: true });
+  window.addEventListener('touchstart', () => { touching = true; clearTimeout(idle); }, { passive: true });
+  window.addEventListener('touchend', () => {
+    touching = false; clearTimeout(idle); idle = setTimeout(settle, 220);
+  }, { passive: true });
+  window.addEventListener('resize', () => { if (isMobile()) { measure(); kick(); } });
 
   const mainEl = document.querySelector('#page-studio .site-main');
 
@@ -923,6 +1008,7 @@ function initStudioPage() {
     animating = false;
     wheelAccum = 0;
     goTo(N);
+    if (isMobile()) { measure(); sm = window.scrollY; kick(); }
   };
 
   window.studioInit();

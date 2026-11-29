@@ -58,11 +58,11 @@
   },
   {
     "id": "2026_Handle With Care",
-    "cover": "prosjekter/2026_Handle%20With%20Care/Binder2.pdf_Side_084.jpg",
+    "cover": "prosjekter/2026_Handle%20With%20Care/ILLU_UTENFOR.jpg",
     "bilder": [
+      "prosjekter/2026_Handle%20With%20Care/ILLU_UTENFOR.jpg",
       "prosjekter/2026_Handle%20With%20Care/Binder2.pdf_Side_084.jpg",
       "prosjekter/2026_Handle%20With%20Care/FURNISHED_1-1.jpg",
-      "prosjekter/2026_Handle%20With%20Care/ILLU_UTENFOR.jpg",
       "prosjekter/2026_Handle%20With%20Care/IMG_3609.JPG"
     ],
     "tittel": "Handle With Care",
@@ -72,12 +72,12 @@
   },
   {
     "id": "2026_Hammerkilen 33",
-    "cover": "prosjekter/2026_Hammerkilen%2033/IMG_2009.jpg",
+    "cover": "prosjekter/2026_Hammerkilen%2033/IMG_8411.JPG",
     "bilder": [
+      "prosjekter/2026_Hammerkilen%2033/IMG_8411.JPG",
       "prosjekter/2026_Hammerkilen%2033/IMG_2009.jpg",
       "prosjekter/2026_Hammerkilen%2033/IMG_8126%283%29.jpg",
-      "prosjekter/2026_Hammerkilen%2033/IMG_8171%283%29.jpg",
-      "prosjekter/2026_Hammerkilen%2033/IMG_8411.JPG"
+      "prosjekter/2026_Hammerkilen%2033/IMG_8171%283%29.jpg"
     ],
     "tittel": "WIP: Hammerkilen 33",
     "kategori": "Interiør",
@@ -87,11 +87,11 @@
   },
   {
     "id": "2025_Under Pressure",
-    "cover": "prosjekter/2025_Under%20Pressure/241202_CROSS-2-1.jpg",
+    "cover": "prosjekter/2025_Under%20Pressure/241203_FRONT_1.150_TEXTURED-1.jpg",
     "bilder": [
+      "prosjekter/2025_Under%20Pressure/241203_FRONT_1.150_TEXTURED-1.jpg",
       "prosjekter/2025_Under%20Pressure/241202_CROSS-2-1.jpg",
       "prosjekter/2025_Under%20Pressure/241202_PLAN-1-1.jpg",
-      "prosjekter/2025_Under%20Pressure/241203_FRONT_1.150_TEXTURED-1.jpg",
       "prosjekter/2025_Under%20Pressure/Binder1.pdf_Side_07.jpg",
       "prosjekter/2025_Under%20Pressure/Binder1.pdf_Side_12.jpg",
       "prosjekter/2025_Under%20Pressure/Binder1.pdf_Side_15.jpg",
@@ -163,13 +163,13 @@
   },
   {
     "id": "2025_Cultura+ Ultima Music Festival",
-    "cover": "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/A2_101%20%281%29.jpg",
+    "cover": "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/AW_08742.jpg",
     "bilder": [
+      "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/AW_08742.jpg",
       "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/A2_101%20%281%29.jpg",
       "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/A2_104.jpg",
       "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/A2_202.jpg",
-      "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/AW_08656.jpg",
-      "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/AW_08742.jpg"
+      "prosjekter/2025_Cultura%2B%20Ultima%20Music%20Festival/AW_08656.jpg"
     ],
     "tittel": "Cultura+ Ultima Music Festival",
     "kategori": "Paviljong",
@@ -195,11 +195,11 @@
   },
   {
     "id": "2025_Cultura+ AHO Landscape Lab",
-    "cover": "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/A1_105.jpg",
+    "cover": "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/AW_03523.jpg",
     "bilder": [
+      "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/AW_03523.jpg",
       "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/A1_105.jpg",
       "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/A1_202.jpg",
-      "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/AW_03523.jpg",
       "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/CamScanner%202025-04-02%2014.53_4.jpg",
       "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/IMG_9086.jpeg"
     ],
@@ -245,12 +245,12 @@
   },
   {
     "id": "2023_Maxxi Museum",
-    "cover": "prosjekter/2023_Maxxi%20Museum/DSC_3435%20-%20ferdig.jpg",
+    "cover": "prosjekter/2023_Maxxi%20Museum/DSC_3519%20-%20ferdig.jpg",
     "bilder": [
+      "prosjekter/2023_Maxxi%20Museum/DSC_3519%20-%20ferdig.jpg",
       "prosjekter/2023_Maxxi%20Museum/DSC_3435%20-%20ferdig.jpg",
       "prosjekter/2023_Maxxi%20Museum/DSC_3447%20-%20ferdig.jpg",
-      "prosjekter/2023_Maxxi%20Museum/DSC_3492%20-%20ferdig.jpg",
-      "prosjekter/2023_Maxxi%20Museum/DSC_3519%20-%20ferdig.jpg"
+      "prosjekter/2023_Maxxi%20Museum/DSC_3492%20-%20ferdig.jpg"
     ],
     "tittel": "Maxxi Museum",
     "kategori": "Modell",
@@ -273,12 +273,12 @@
   },
   {
     "id": "2022_Stall Søndre",
-    "cover": "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4859.jpg",
+    "cover": "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4995.jpg",
     "bilder": [
+      "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4995.jpg",
       "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4859.jpg",
       "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4861.jpg",
       "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4984.jpg",
-      "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4995.jpg",
       "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_6895%283%29.jpg"
     ],
     "tittel": "Stall Søndre",
