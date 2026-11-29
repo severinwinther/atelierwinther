@@ -72,9 +72,11 @@
   },
   {
     "id": "2026_Hammerkilen 33",
-    "cover": null,
-    "bilder": [],
-    "tittel": "Hammerkilen 33",
+    "cover": "prosjekter/2026_Hammerkilen%2033/IMG_8411.JPG",
+    "bilder": [
+      "prosjekter/2026_Hammerkilen%2033/IMG_8411.JPG"
+    ],
+    "tittel": "WIP: Hammerkilen 33",
     "kategori": "Interiør",
     "i samarbeid med": "-",
     "år": 2026,
