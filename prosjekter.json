@@ -240,8 +240,12 @@
   },
   {
     "id": "2023_Display Table",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2023_Display%20Table/IMG_5125.PNG",
+    "bilder": [
+      "prosjekter/2023_Display%20Table/IMG_5125.PNG",
+      "prosjekter/2023_Display%20Table/IMG_5253.PNG",
+      "prosjekter/2023_Display%20Table/IMG_8261.jpg"
+    ],
     "tittel": "Display Table",
     "kategori": "Møbel",
     "år": 2023,
