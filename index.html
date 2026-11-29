@@ -104,7 +104,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 .t-title {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 20px; letter-spacing: 0.03em; line-height: 1.05;
-  margin-bottom: 12px;
+  margin-bottom: 4px;
 }
 .t-tags { margin-bottom: 16px; }
 .t-tag {
@@ -133,6 +133,19 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   display: block;
 }
 .site-main.row-hover .t-year { color: rgba(245,243,239,0.55); }
+/* Kategori over årstall i høyre panel */
+.t-cat {
+  font-size: 8px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--mid); display: block; margin-bottom: 6px;
+}
+.site-main.row-hover .t-cat { color: rgba(245,243,239,0.55); }
+/* Samarbeidspartner under tittel i venstre panel */
+.t-collab {
+  font-size: 8px; color: var(--mid);
+  letter-spacing: 0.05em; display: block; margin-bottom: 12px;
+}
+.site-main.row-hover .t-collab { color: rgba(245,243,239,0.55); }
 
 /* Pil-toggle i venstre panel */
 .t-expand {
@@ -644,12 +657,16 @@ function initStudioPage() {
     if (expBtn) { expBtn.classList.remove('open'); expBtn.querySelector('.arrow').textContent = '↓'; }
 
     fadeTimer = setTimeout(() => {
+      const collab = p.client && p.client !== '—' && p.client !== '-' ? p.client : '';
       panel.innerHTML =
         `<span class="t-num">${p.num}</span>` +
         `<span class="t-label">Prosjekttittel</span>` +
         `<h2 class="t-title">${p.title}</h2>` +
+        `<span class="t-collab">${collab}</span>` +
         `<button class="t-expand" id="expand-btn"><i class="arrow">↓</i> Info</button>`;
-      rpanel.innerHTML = `<span class="t-year">${p.year || '—'}</span>`;
+      rpanel.innerHTML =
+        `<span class="t-cat">${p.tags[0] || '—'}</span>` +
+        `<span class="t-year">${p.year || '—'}</span>`;
       panel.style.opacity = '1';
       rpanel.style.opacity = '1';
 
