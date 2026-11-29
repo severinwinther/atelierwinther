@@ -240,8 +240,10 @@
   },
   {
     "id": "2024_Engagement Ring",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2024_Engagement%20Ring/til%20nettside_ring.png",
+    "bilder": [
+      "prosjekter/2024_Engagement%20Ring/til%20nettside_ring.png"
+    ],
     "tittel": "Engagement Ring",
     "kategori": "Smykke",
     "i samarbeid med": "Sigurd Shaba",
