@@ -15,7 +15,8 @@
   --h:       56px;
   --lw:      clamp(140px, 14vw, 240px);
   --rw:      clamp(120px, 12vw, 210px);
-  --img-w:   clamp(170px, 16vw, 280px);
+  /* dobbel størrelse, men aldri høyere enn skjermen tillater */
+  --img-w:   min(clamp(340px, 32vw, 560px), calc((100vh - var(--h) - 140px) * 1.5));
   --img-h:   calc(var(--img-w) * 0.665);
   --row-gap: 10px;
   color-scheme: light;
@@ -162,7 +163,6 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   transition: transform 0.25s ease;
   font-style: normal;
 }
-.t-expand.open .arrow { transform: rotate(180deg); }
 .site-main.row-hover .t-expand { color: rgba(245,243,239,0.55); }
 .site-main.row-hover .t-expand:hover { color: var(--bg); }
 
@@ -176,31 +176,53 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   border-top: 1px solid transparent;
 }
 .info-strip.open {
-  max-height: min(400px, 55vh);
+  max-height: 76vh;
   border-top-color: var(--line);
 }
 .info-strip-inner {
-  display: flex; flex-direction: column; gap: 0;
-  padding: 14px 28px 20px;
-  overflow-y: auto;
-  max-height: inherit;
+  height: 76vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 360px);
+  gap: 40px;
+  padding: 28px 28px 28px;
+  max-width: clamp(900px, 90vw, 1500px);
+  margin: 0 auto;
 }
-/* Bilderekke i drawer */
-.is-images {
-  display: flex; gap: 8px;
-  overflow-x: auto; scrollbar-width: none;
-  margin-bottom: 14px;
+/* Bildeviser */
+.is-viewer {
+  position: relative; min-width: 0; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  user-select: none; -webkit-user-select: none;
 }
-.is-images::-webkit-scrollbar { display: none; }
-.is-img-block {
-  width: clamp(90px, 14vw, 180px);
-  height: calc(clamp(90px, 14vw, 180px) * 0.665);
-  flex-shrink: 0;
-  background: var(--line);
-  background-size: cover;
-  background-position: center;
+.is-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.is-stage img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain; display: block;
 }
-.is-fields { display: flex; gap: 32px; flex-wrap: wrap; }
+.is-nav {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  background: none; border: none; cursor: pointer;
+  display: flex; align-items: center;
+  font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: var(--fg);
+  opacity: 0; transition: opacity 0.15s;
+}
+.is-nav.prev { left: 0; justify-content: flex-start; padding-left: 4px; cursor: w-resize; }
+.is-nav.next { right: 0; justify-content: flex-end; padding-right: 4px; cursor: e-resize; }
+.is-viewer:hover .is-nav { opacity: 0.6; }
+.is-nav:hover { opacity: 1 !important; }
+.is-nav[hidden], .is-viewer[hidden] { display: none; }
+.is-count {
+  position: absolute; bottom: -20px; left: 0; right: 0; text-align: center;
+  font-size: 10px; color: var(--mid); font-variant-numeric: tabular-nums; letter-spacing: 0.05em;
+}
+/* Tekstkolonne */
+.is-info { overflow-y: auto; min-height: 0; padding-right: 4px; }
+.is-title {
+  font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+  font-size: 26px; letter-spacing: 0.03em; line-height: 1.05;
+  margin-bottom: 20px;
+}
+.is-fields { display: flex; flex-direction: column; gap: 12px; }
 .is-field { display: flex; flex-direction: column; gap: 3px; }
 .is-label {
   font-size: 8px; font-weight: 500;
@@ -247,8 +269,16 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
     border: none; cursor: pointer; padding: 0;
   }
   .info-strip { bottom: 49px; }
-  .info-strip.open { max-height: 50vh; }
-  .info-strip-inner { padding: 12px 20px 12px; }
+  .info-strip.open { max-height: calc(88vh - 49px); }
+  .info-strip-inner {
+    height: calc(88vh - 49px);
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 55%) minmax(0, 1fr);
+    gap: 32px; padding: 16px 20px;
+  }
+  .is-nav { display: none; }
+  .is-title { display: none; }
+  .is-fields { flex-direction: row; flex-wrap: wrap; gap: 20px; }
 
   /* Fjern svart hover-boks på mobil */
   .project-images.active:hover {
@@ -271,6 +301,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 
 .project-images {
   display: flex;
+  justify-content: center;
   gap: 8px;
   margin-bottom: var(--row-gap);
   opacity: 0.1;
@@ -481,13 +512,21 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
       <!-- Info-stripe (dropdown under bildene) -->
       <div class="info-strip" id="info-strip">
         <div class="info-strip-inner">
-          <div class="is-images" id="is-images"></div>
-          <div class="is-fields">
-            <div class="is-field"><span class="is-label">Kategori</span><span class="is-value" id="is-cat"></span></div>
-            <div class="is-field"><span class="is-label">År</span><span class="is-value" id="is-year"></span></div>
-            <div class="is-field"><span class="is-label">I samarbeid med</span><span class="is-value" id="is-client"></span></div>
+          <div class="is-viewer" id="is-viewer">
+            <div class="is-stage" id="is-stage"></div>
+            <button class="is-nav prev" id="is-prev" aria-label="Forrige bilde">‹</button>
+            <button class="is-nav next" id="is-next" aria-label="Neste bilde">›</button>
+            <span class="is-count" id="is-count"></span>
           </div>
-          <p class="is-text" id="is-text"></p>
+          <div class="is-info">
+            <h3 class="is-title" id="is-title"></h3>
+            <div class="is-fields">
+              <div class="is-field"><span class="is-label">Kategori</span><span class="is-value" id="is-cat"></span></div>
+              <div class="is-field"><span class="is-label">År</span><span class="is-value" id="is-year"></span></div>
+              <div class="is-field"><span class="is-label">I samarbeid med</span><span class="is-value" id="is-client"></span></div>
+            </div>
+            <p class="is-text" id="is-text"></p>
+          </div>
         </div>
       </div>
       <!-- Mobil: tittel + år + pil (skjult på desktop via CSS) -->
@@ -705,15 +744,12 @@ function initStudioPage() {
       if (setClient) setClient.textContent = p.client;
       if (setText)   setText.textContent   = p.tekst || '';
 
-      /* Resten av bildene (alt etter cover) i drawer */
-      const isImages = document.getElementById('is-images');
-      if (isImages) {
-        const rest = p.images.slice(1);
-        isImages.innerHTML = rest.map(src =>
-          `<div class="is-img-block" style="background-image:url('${src.replace(/'/g,"\\'")}')"></div>`
-        ).join('');
-        isImages.hidden = rest.length === 0;
-      }
+      /* Alle bildene i bildeviseren */
+      const isTitle = document.getElementById('is-title');
+      if (isTitle) isTitle.textContent = p.title;
+      gallery = p.images || [];
+      galleryIdx = 0;
+      renderGallery();
 
       /* Mobil */
       const miTitle = document.getElementById('mi-title');
@@ -726,6 +762,48 @@ function initStudioPage() {
       document.getElementById('mi-btn')?.addEventListener('click', toggleInfo);
     }, 180);
   }
+
+  /* ── Bildeviser ── */
+  let gallery = [], galleryIdx = 0;
+  const stage = document.getElementById('is-stage');
+
+  function renderGallery() {
+    const n = gallery.length;
+    document.getElementById('is-viewer').hidden = n === 0;
+    if (!n) { stage.innerHTML = ''; return; }
+    const img = document.createElement('img');
+    img.src = gallery[galleryIdx];
+    img.alt = '';
+    stage.replaceChildren(img);
+    document.getElementById('is-count').textContent = n > 1 ? `${galleryIdx + 1} / ${n}` : '';
+    document.getElementById('is-prev').hidden = n < 2;
+    document.getElementById('is-next').hidden = n < 2;
+    /* forhåndslast neste bilde */
+    if (n > 1) new Image().src = gallery[(galleryIdx + 1) % n];
+  }
+  function stepGallery(dir) {
+    if (gallery.length < 2) return;
+    galleryIdx = (galleryIdx + dir + gallery.length) % gallery.length;
+    renderGallery();
+  }
+  document.getElementById('is-prev').addEventListener('click', () => stepGallery(-1));
+  document.getElementById('is-next').addEventListener('click', () => stepGallery(1));
+
+  /* sveip på mobil — stopper prosjekt-bla mens viseren brukes */
+  let swipeX = 0;
+  stage.addEventListener('touchstart', e => { swipeX = e.touches[0].clientX; e.stopPropagation(); }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    e.stopPropagation();
+    const dx = e.changedTouches[0].clientX - swipeX;
+    if (Math.abs(dx) > 40) stepGallery(dx < 0 ? 1 : -1);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (currentPage !== 'studio' || !infoOpen) return;
+    if (e.key === 'ArrowRight') stepGallery(1);
+    if (e.key === 'ArrowLeft')  stepGallery(-1);
+    if (e.key === 'Escape')     toggleInfo();
+  });
 
   function toggleInfo() {
     infoOpen = !infoOpen;
@@ -801,7 +879,7 @@ function initStudioPage() {
   window.addEventListener('wheel', e => {
     if (currentPage !== 'studio') return;
     e.preventDefault();
-    if (animating) return;
+    if (animating || infoOpen) return; /* ingen prosjekt-bla mens info er åpen */
     wheelAccum += e.deltaY;
     if (Math.abs(wheelAccum) >= 60) {
       const dir = wheelAccum > 0 ? 1 : -1;
@@ -815,7 +893,7 @@ function initStudioPage() {
 
   window.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, { passive: true });
   window.addEventListener('touchend', e => {
-    if (currentPage !== 'studio' || animating) return;
+    if (currentPage !== 'studio' || animating || infoOpen) return;
     const dy = touchStartY - e.changedTouches[0].clientY;
     if (Math.abs(dy) < 30) return;
     e.preventDefault(); /* stopp iOS momentum-scroll */
