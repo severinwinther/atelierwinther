@@ -13,10 +13,10 @@
   --mid:     #9A9690;
   --line:    #DEDAD4;
   --h:       56px;
-  --lw:      200px;
-  --rw:      180px;
-  --img-w:   200px;
-  --img-h:   133px;
+  --lw:      clamp(140px, 14vw, 240px);
+  --rw:      clamp(120px, 12vw, 210px);
+  --img-w:   clamp(170px, 16vw, 280px);
+  --img-h:   calc(var(--img-w) * 0.665);
   --row-gap: 10px;
   color-scheme: light;
 }
@@ -65,7 +65,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 ════════════════════════════════ */
 #page-studio .site-main {
   margin-top: var(--h);
-  max-width: 1100px;
+  max-width: clamp(900px, 90vw, 1500px);
   margin-left: auto;
   margin-right: auto;
   display: grid;
@@ -278,7 +278,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 ════════════════════════════════ */
 #page-arbeid {
   margin-top: var(--h);
-  max-width: 1100px;
+  max-width: clamp(900px, 90vw, 1500px);
   margin-left: auto;
   margin-right: auto;
   padding: 48px 28px 80px;
@@ -348,7 +348,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 ════════════════════════════════ */
 #page-kontakt {
   margin-top: var(--h);
-  max-width: 1100px;
+  max-width: clamp(900px, 90vw, 1500px);
   margin-left: auto;
   margin-right: auto;
   padding: 60px 28px 80px;
