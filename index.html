@@ -174,13 +174,14 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   margin-top: 0;
 }
 .info-strip.open {
-  max-height: 80px;
+  max-height: 500px;
 }
 .info-strip-inner {
-  display: flex; gap: 32px; flex-wrap: wrap;
-  padding: 14px 0 10px;
+  display: flex; flex-direction: column; gap: 0;
+  padding: 14px 0 12px;
   border-top: 1px solid var(--line);
 }
+.is-fields { display: flex; gap: 32px; flex-wrap: wrap; }
 .is-field { display: flex; flex-direction: column; gap: 3px; }
 .is-label {
   font-size: 8px; font-weight: 500;
@@ -188,6 +189,11 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   color: var(--mid);
 }
 .is-value { font-size: 11px; }
+.is-text {
+  font-size: 11px; line-height: 1.65;
+  color: var(--fg); margin-top: 14px;
+  max-width: 600px;
+}
 
 /* Mobile-info: skjult på desktop, synlig på mobil via media-query */
 .mobile-info { display: none; }
@@ -461,9 +467,12 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
       <!-- Info-stripe (dropdown under bildene) -->
       <div class="info-strip" id="info-strip">
         <div class="info-strip-inner">
-          <div class="is-field"><span class="is-label">Kategori</span><span class="is-value" id="is-cat"></span></div>
-          <div class="is-field"><span class="is-label">År</span><span class="is-value" id="is-year"></span></div>
-          <div class="is-field"><span class="is-label">Samarbeid</span><span class="is-value" id="is-client"></span></div>
+          <div class="is-fields">
+            <div class="is-field"><span class="is-label">Kategori</span><span class="is-value" id="is-cat"></span></div>
+            <div class="is-field"><span class="is-label">År</span><span class="is-value" id="is-year"></span></div>
+            <div class="is-field"><span class="is-label">I samarbeid med</span><span class="is-value" id="is-client"></span></div>
+          </div>
+          <p class="is-text" id="is-text"></p>
         </div>
       </div>
       <!-- Mobil: tittel + år + pil (skjult på desktop via CSS) -->
@@ -489,7 +498,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
       <span>#</span>
       <span>Prosjekttittel</span>
       <span>Kategori</span>
-      <span>Klient</span>
+      <span>Samarbeid</span>
       <span style="text-align:right">År</span>
     </div>
     <div id="arbeid-list"></div>
@@ -575,6 +584,7 @@ async function loadProjects() {
       year:   String(p.år || ''),
       images: p.bilder || [],
       cover:  p.cover  || null,
+      tekst:  p.tekst  || '',
       link:   '#'
     }));
   } catch (e) {
@@ -674,9 +684,11 @@ function initStudioPage() {
       const setCat    = document.getElementById('is-cat');
       const setYear   = document.getElementById('is-year');
       const setClient = document.getElementById('is-client');
+      const setText   = document.getElementById('is-text');
       if (setCat)    setCat.textContent    = p.tags.join(', ');
       if (setYear)   setYear.textContent   = p.year || '—';
       if (setClient) setClient.textContent = p.client;
+      if (setText)   setText.textContent   = p.tekst || '';
 
       /* Mobil */
       const miTitle = document.getElementById('mi-title');
