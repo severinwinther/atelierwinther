@@ -225,8 +225,13 @@
   },
   {
     "id": "2023_Maxxi Museum",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2023_Maxxi%20Museum/DSC_3435%20-%20ferdig.jpg",
+    "bilder": [
+      "prosjekter/2023_Maxxi%20Museum/DSC_3435%20-%20ferdig.jpg",
+      "prosjekter/2023_Maxxi%20Museum/DSC_3447%20-%20ferdig.jpg",
+      "prosjekter/2023_Maxxi%20Museum/DSC_3492%20-%20ferdig.jpg",
+      "prosjekter/2023_Maxxi%20Museum/DSC_3519%20-%20ferdig.jpg"
+    ],
     "tittel": "Maxxi Museum",
     "kategori": "Modell",
     "i samarbeid med": "Resell+Nicca",
