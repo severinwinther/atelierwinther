@@ -58,6 +58,10 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   transition: background 0.15s, color 0.15s;
 }
 .nav-pill:hover, .nav-pill.active { background: var(--fg); color: var(--bg); }
+/* Lenker til tilknyttede byråer — svakere enn menyen */
+.nav-ext { color: var(--mid); border-color: rgba(13,13,12,0.09); }
+.nav-ext:hover { background: none; color: var(--fg); border-color: rgba(13,13,12,0.35); }
+.nav-sep { width: 10px; }
 
 /* ── Pages ── */
 .page { display: none; }
@@ -254,7 +258,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   .hdr-left { display: none; }
   .wordmark { font-size: 22px; white-space: nowrap; }
   .nav-pill { font-size: 10px; padding: 4px 7px; }
-  .mobile-info .mi-wip { display: inline; }
+  .nav-ext, .nav-sep { display: none; }
 
   :root { --img-w: calc(100vw - 40px); --img-h: calc((100vw - 40px) * 0.68); --row-gap: 14vh; }
 
@@ -458,7 +462,8 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   padding: 10px 0; border-bottom: 1px solid var(--line);
   font-size: 12px;
 }
-.k-assoc-name { font-size: 13px; }
+.k-assoc-name { font-size: 13px; color: var(--fg); text-decoration: none; }
+a.k-assoc-name:hover { color: var(--mid); }
 .k-assoc-role { font-size: 10px; color: var(--mid); }
 .k-award-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .k-award-name { font-size: 12px; margin-bottom: 2px; }
@@ -477,25 +482,21 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   padding-top: 40px; border-top: 1px solid var(--line);
 }
 
-/* ── Work in progress-merke ── */
-.wip {
-  font-size: 9px; font-weight: 500;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--mid);
-}
-.mi-wip { display: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
 <!-- ── HEADER ── -->
 <header>
-  <div class="hdr-left"><span class="wip">Work in progress</span></div>
+  <div class="hdr-left"></div>
   <a class="wordmark" data-page="studio">ATELIER WINTHER</a>
   <nav>
     <a class="nav-pill" data-page="studio">Studio</a>
     <a class="nav-pill" data-page="arbeid">Arbeid</a>
     <a class="nav-pill" data-page="kontakt">Kontakt</a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <a class="nav-pill nav-ext" href="https://wh-form.com" target="_blank" rel="noopener">WH Form</a>
+    <a class="nav-pill nav-ext" href="https://randfals.com" target="_blank" rel="noopener">Randfals</a>
   </nav>
 </header>
 
@@ -531,7 +532,6 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
       <!-- Mobil: tittel + år + pil (skjult på desktop via CSS) -->
       <div class="mobile-info" id="mobile-info">
         <span class="mi-title" id="mi-title">—</span>
-        <span class="wip mi-wip">WIP</span>
         <span class="mi-year" id="mi-year"></span>
         <button class="mi-btn" id="mi-btn">↓</button>
       </div>
@@ -594,11 +594,11 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
     <div class="k-section">
       <span class="k-section-title">Tilknyttede byråer</span>
       <div class="k-assoc-row">
-        <span class="k-assoc-name">WH Form</span>
+        <a class="k-assoc-name" href="https://wh-form.com" target="_blank" rel="noopener">WH Form ↗</a>
         <span class="k-assoc-role">Gravsteiner &middot; med Brage Leirvik Hofgaard</span>
       </div>
       <div class="k-assoc-row">
-        <span class="k-assoc-name">Randfals</span>
+        <a class="k-assoc-name" href="https://randfals.com" target="_blank" rel="noopener">Randfals ↗</a>
         <span class="k-assoc-role">Møbler, design og arkitektur &middot; med Brage Leirvik Hofgaard</span>
       </div>
     </div>
