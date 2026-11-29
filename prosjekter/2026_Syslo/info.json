@@ -1,0 +1,7 @@
+{
+  "tittel": "Syslo",
+  "kategori": "App",
+  "i samarbeid med": "-",
+  "år": 2026,
+  "tekst": "Syslo er en enkel timeføringsapp for frilansere og selvstendige. Du stempler inn og ut, fører timer i egne ark og eksporterer ferdige timelister som PDF eller CSV. Appen beregner overtid, røde dager, avrunding og lunsjpauser automatisk. Den krever ingen konto og har ingen sporing. Dataene ligger på telefonen eller i brukerens egen iCloud. Navnet kommer fra norrønt sýsla, «å arbeide, å holde på med noe». Uttrykket er bevisst nedtonet: svart, hvitt og én gul aksent. Det gule kolonet i klokken går igjen i hele appen, og det gule punktumet i ikonet og logoen hører med. Jeg har stått for hele prosjektet alene, fra idé og merkevare til SwiftUI-utvikling og lansering på App Store."
+}
