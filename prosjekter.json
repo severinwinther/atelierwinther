@@ -114,8 +114,13 @@
   },
   {
     "id": "2025_Pavilion Assembly Manual",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2025_Pavilion%20Assembly%20Manual/250226_Lysthus_Assembly%20Manual_Side_01.jpg",
+    "bilder": [
+      "prosjekter/2025_Pavilion%20Assembly%20Manual/250226_Lysthus_Assembly%20Manual_Side_01.jpg",
+      "prosjekter/2025_Pavilion%20Assembly%20Manual/250226_Lysthus_Assembly%20Manual_Side_04.jpg",
+      "prosjekter/2025_Pavilion%20Assembly%20Manual/250226_Lysthus_Assembly%20Manual_Side_54.jpg",
+      "prosjekter/2025_Pavilion%20Assembly%20Manual/250226_Lysthus_Assembly%20Manual_Side_58.jpg"
+    ],
     "tittel": "Pavilion Assembly Manual",
     "kategori": "Publikasjon",
     "år": 2025,
