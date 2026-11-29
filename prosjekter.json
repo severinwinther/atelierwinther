@@ -72,8 +72,11 @@
   },
   {
     "id": "2026_Hammerkilen 33",
-    "cover": "prosjekter/2026_Hammerkilen%2033/IMG_8411.JPG",
+    "cover": "prosjekter/2026_Hammerkilen%2033/IMG_2009.jpg",
     "bilder": [
+      "prosjekter/2026_Hammerkilen%2033/IMG_2009.jpg",
+      "prosjekter/2026_Hammerkilen%2033/IMG_8126%283%29.jpg",
+      "prosjekter/2026_Hammerkilen%2033/IMG_8171%283%29.jpg",
       "prosjekter/2026_Hammerkilen%2033/IMG_8411.JPG"
     ],
     "tittel": "WIP: Hammerkilen 33",
@@ -118,8 +121,13 @@
   },
   {
     "id": "2025_Serve Table",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2025_Serve%20Table/IMG_4095.jpg",
+    "bilder": [
+      "prosjekter/2025_Serve%20Table/IMG_4095.jpg",
+      "prosjekter/2025_Serve%20Table/IMG_4107.jpg",
+      "prosjekter/2025_Serve%20Table/IMG_4112.jpg",
+      "prosjekter/2025_Serve%20Table/IMG_4113.jpg"
+    ],
     "tittel": "Serve Table",
     "kategori": "Møbel",
     "år": 2025,
@@ -265,8 +273,14 @@
   },
   {
     "id": "2022_Stall Søndre",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4859.jpg",
+    "bilder": [
+      "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4859.jpg",
+      "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4861.jpg",
+      "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4984.jpg",
+      "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_4995.jpg",
+      "prosjekter/2022_Stall%20S%C3%B8ndre/IMG_6895%283%29.jpg"
+    ],
     "tittel": "Stall Søndre",
     "kategori": "Arkitektur",
     "år": 2022,
