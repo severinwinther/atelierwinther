@@ -135,20 +135,17 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   font-variant-numeric: tabular-nums; letter-spacing: 0.05em;
   display: block;
 }
-.site-main.row-hover .t-year { color: rgba(245,243,239,0.55); }
 /* Kategori over årstall i høyre panel */
 .t-cat {
   font-size: 8px; font-weight: 500;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--mid); display: block; margin-bottom: 6px;
 }
-.site-main.row-hover .t-cat { color: rgba(245,243,239,0.55); }
 /* Samarbeidspartner under tittel i venstre panel */
 .t-collab {
   font-size: 8px; color: var(--mid);
   letter-spacing: 0.05em; display: block; margin-bottom: 12px;
 }
-.site-main.row-hover .t-collab { color: rgba(245,243,239,0.55); }
 
 /* Pil-toggle i venstre panel */
 .t-expand {
@@ -165,8 +162,6 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   transition: transform 0.25s ease;
   font-style: normal;
 }
-.site-main.row-hover .t-expand { color: rgba(245,243,239,0.55); }
-.site-main.row-hover .t-expand:hover { color: var(--bg); }
 
 /* Info-stripe — fast bunndrawer */
 .info-strip {
@@ -218,7 +213,17 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   font-size: 10px; color: var(--mid); font-variant-numeric: tabular-nums; letter-spacing: 0.05em;
 }
 /* Tekstkolonne */
-.is-info { overflow-y: auto; min-height: 0; padding-right: 4px; }
+.is-info { overflow-y: auto; min-height: 0; padding-right: 36px; }
+.is-close {
+  position: absolute; z-index: 2;
+  top: 12px; right: max(16px, env(safe-area-inset-right, 0px));
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer; color: var(--fg);
+  opacity: 0.55; transition: opacity 0.15s;
+}
+.is-close:hover, .is-close:focus-visible { opacity: 1; }
+.is-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.4; fill: none; }
 .is-title {
   font-family: 'Bebas Neue', sans-serif; font-weight: 400;
   font-size: 26px; letter-spacing: 0.03em; line-height: 1.05;
@@ -233,6 +238,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 }
 .is-value { font-size: 11px; }
 .is-text {
+  white-space: pre-line;
   font-size: 11px; line-height: 1.65;
   color: var(--fg); margin-top: 14px;
   max-width: 600px;
@@ -283,7 +289,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
     height: calc(88vh - 49px);
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 55%) minmax(0, 1fr);
-    gap: 32px; padding: 16px 20px;
+    gap: 24px; padding: 52px 20px 16px;
   }
   .is-nav { display: none; }
   .is-title { display: none; }
@@ -297,13 +303,6 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   }
   .images-area { touch-action: pan-y; }   /* ingen zoom på bildene */
 
-  /* Fjern svart hover-boks på mobil */
-  .project-images.active:hover {
-    background: none;
-    padding: 0;
-    margin-left: 0;
-    width: 100%;
-  }
 }
 
 /* Images column (wrapper for area + info-strip) */
@@ -328,22 +327,6 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 
 /* Active row: synlig, ingen boks */
 .project-images.active { opacity: 1; }
-
-/* Sort boks + invertert tekst — kun ved hover */
-.project-images.active:hover {
-  background: var(--fg);
-  padding: 12px calc(var(--rw) + 12px) 12px calc(var(--lw) + 12px);
-  gap: 8px;
-  margin-left: calc(-1 * var(--lw));
-  width: calc(100% + var(--lw) + var(--rw));
-}
-.site-main.row-hover .text-panel,
-.site-main.row-hover .right-panel { color: var(--bg); }
-.site-main.row-hover .t-num,
-.site-main.row-hover .t-label,
-.site-main.row-hover .t-tag { color: rgba(245,243,239,0.55); }
-.site-main.row-hover .t-link { color: var(--bg); border-color: rgba(245,243,239,0.4); }
-.site-main.row-hover .t-link:hover { background: var(--bg); color: var(--fg); }
 
 .img-block {
   width:  var(--img-w);
@@ -526,6 +509,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
       <div class="images-area" id="images-area"></div>
       <!-- Info-stripe (dropdown under bildene) -->
       <div class="info-strip" id="info-strip">
+        <button class="is-close" id="is-close" aria-label="Lukk info"><svg viewBox="0 0 14 14"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
         <div class="info-strip-inner">
           <div class="is-viewer" id="is-viewer">
             <div class="is-stage" id="is-stage"></div>
@@ -821,6 +805,8 @@ function initStudioPage() {
     if (e.key === 'Escape')     toggleInfo();
   });
 
+  document.getElementById('is-close').addEventListener('click', () => { if (infoOpen) toggleInfo(); });
+
   function toggleInfo() {
     infoOpen = !infoOpen;
     const strip  = document.getElementById('info-strip');
@@ -991,20 +977,12 @@ function initStudioPage() {
 
   const mainEl = document.querySelector('#page-studio .site-main');
 
-  area.addEventListener('mouseover', e => {
-    if (e.target.closest('.project-images.active') && mainEl)
-      mainEl.classList.add('row-hover');
-  });
-  area.addEventListener('mouseout', e => {
-    if (mainEl && !e.relatedTarget?.closest('.project-images.active'))
-      mainEl.classList.remove('row-hover');
-  });
+
 
 
   window.studioInit = function () {
     activeIdx = -1;
     allRows.forEach(r => r.classList.remove('active'));
-    if (mainEl) mainEl.classList.remove('row-hover');
     animating = false;
     wheelAccum = 0;
     goTo(N);

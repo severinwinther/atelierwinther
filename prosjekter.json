@@ -43,6 +43,21 @@
     "tekst": ""
   },
   {
+    "id": "2026_Steinskulptur",
+    "cover": "prosjekter/2026_Steinskulptur/01-hjem.png",
+    "bilder": [
+      "prosjekter/2026_Steinskulptur/01-hjem.png",
+      "prosjekter/2026_Steinskulptur/01-oversikt.png",
+      "prosjekter/2026_Steinskulptur/04-gravstein-befaringsbilder.png",
+      "prosjekter/2026_Steinskulptur/15-lagerkart.png"
+    ],
+    "tittel": "Steinskulptur bedriftsapp",
+    "kategori": "App, System",
+    "i samarbeid med": "-",
+    "år": 2026,
+    "tekst": "SA Steinskulptur er et billedhoggerkollektiv i Oslo som lager gravsteiner, skulpturer og bronsestøp. Før fulgte de ordrene sine i papirprotokoller. Jeg har utformet og utviklet et digitalt verktøy som tar over for protokollene, uten at de ansatte må lære en ny måte å jobbe på.\nAppen følger hver ordre fra bestilling til fakturering. Statuskolonnene er de samme som i papirprotokollen (AP, HE, FE, OP, FA). Ordrenumre lages automatisk, og hver avdeling har sin egen fane. Appen har også kunderegister, varelager med interaktivt lagerkart, kalender og et HMS-system med årshjul og avviksmeldinger. I tillegg finnes et søkbart arkiv der man kan slå opp metoder, verktøy og erfaringer fra tidligere prosjekter. Utskriftene er laget for ringpermene verkstedet bruker, med arkivmerke etter år og måned."
+  },
+  {
     "id": "2026_Randfals.com",
     "cover": "prosjekter/2026_Randfals.com/06_randfals_forside.png",
     "bilder": [
@@ -58,12 +73,12 @@
   },
   {
     "id": "2026_Handle With Care",
-    "cover": "prosjekter/2026_Handle%20With%20Care/ILLU_UTENFOR.jpg",
+    "cover": "prosjekter/2026_Handle%20With%20Care/IMG_3609.JPG",
     "bilder": [
-      "prosjekter/2026_Handle%20With%20Care/ILLU_UTENFOR.jpg",
+      "prosjekter/2026_Handle%20With%20Care/IMG_3609.JPG",
       "prosjekter/2026_Handle%20With%20Care/Binder2.pdf_Side_084.jpg",
       "prosjekter/2026_Handle%20With%20Care/FURNISHED_1-1.jpg",
-      "prosjekter/2026_Handle%20With%20Care/IMG_3609.JPG"
+      "prosjekter/2026_Handle%20With%20Care/ILLU_UTENFOR.jpg"
     ],
     "tittel": "Handle With Care",
     "kategori": "Diplomprosjekt",
