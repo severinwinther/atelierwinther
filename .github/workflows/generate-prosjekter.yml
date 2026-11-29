@@ -15,9 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Installer verktøy
+        run: sudo apt-get install -y poppler-utils imagemagick
+
       - name: Konverter PDF-sider til JPEG
         run: |
-          sudo apt-get install -y poppler-utils
           find prosjekter -type f -iname "*.pdf" | while read pdf; do
             dir=$(dirname "$pdf")
             base=$(basename "$pdf" .pdf)
