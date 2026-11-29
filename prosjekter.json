@@ -123,8 +123,13 @@
   },
   {
     "id": "2025_Pavilion Assembly",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2025_Pavilion%20Assembly/02_situasjon.jpg",
+    "bilder": [
+      "prosjekter/2025_Pavilion%20Assembly/02_situasjon.jpg",
+      "prosjekter/2025_Pavilion%20Assembly/03_eksteri%C3%B8r.jpg",
+      "prosjekter/2025_Pavilion%20Assembly/04_prosess.jpg",
+      "prosjekter/2025_Pavilion%20Assembly/05_detalj.jpg"
+    ],
     "tittel": "Pavilion Assembly",
     "kategori": "Paviljong",
     "år": 2025,
