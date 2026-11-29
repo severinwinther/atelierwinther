@@ -10,7 +10,24 @@
     "tittel": "WH-form.com",
     "kategori": "Nettside",
     "i samarbeid med": "-",
-    "år": 2026
+    "år": 2026,
+    "tekst": ""
+  },
+  {
+    "id": "2026_Syslo",
+    "cover": "prosjekter/2026_Syslo/syslo-portfolio-1-hero.png",
+    "bilder": [
+      "prosjekter/2026_Syslo/syslo-portfolio-1-hero.png",
+      "prosjekter/2026_Syslo/syslo-portfolio-2-brand.png",
+      "prosjekter/2026_Syslo/syslo-portfolio-3-detail.png",
+      "prosjekter/2026_Syslo/syslo-portfolio-4-screens.png",
+      "prosjekter/2026_Syslo/syslo-portfolio-5-dark.png"
+    ],
+    "tittel": "Syslo",
+    "kategori": "App",
+    "i samarbeid med": "-",
+    "år": 2026,
+    "tekst": "Syslo er en enkel timeføringsapp for frilansere og selvstendige. Du stempler inn og ut, fører timer i egne ark og eksporterer ferdige timelister som PDF eller CSV. Appen beregner overtid, røde dager, avrunding og lunsjpauser automatisk. Den krever ingen konto og har ingen sporing. Dataene ligger på telefonen eller i brukerens egen iCloud. Navnet kommer fra norrønt sýsla, «å arbeide, å holde på med noe». Uttrykket er bevisst nedtonet: svart, hvitt og én gul aksent. Det gule kolonet i klokken går igjen i hele appen, og det gule punktumet i ikonet og logoen hører med. Jeg har stått for hele prosjektet alene, fra idé og merkevare til SwiftUI-utvikling og lansering på App Store."
   },
   {
     "id": "2026_Steinskulptur.no",
@@ -22,7 +39,8 @@
     "tittel": "Steinskulptur.no",
     "kategori": "Nettside",
     "i samarbeid med": "-",
-    "år": 2026
+    "år": 2026,
+    "tekst": ""
   },
   {
     "id": "2026_Randfals.com",
@@ -35,7 +53,8 @@
     "tittel": "Randfals.com",
     "kategori": "Nettside",
     "i samarbeid med": "-",
-    "år": 2026
+    "år": 2026,
+    "tekst": ""
   },
   {
     "id": "2026_Handle With Care",
@@ -44,12 +63,30 @@
       "prosjekter/2026_Handle%20With%20Care/Binder2.pdf_Side_084.jpg",
       "prosjekter/2026_Handle%20With%20Care/FURNISHED_1-1.jpg",
       "prosjekter/2026_Handle%20With%20Care/ILLU_UTENFOR.jpg",
-      "prosjekter/2026_Handle%20With%20Care/IMG_3609.JPG",
-      "prosjekter/2026_Handle%20With%20Care/PROGRAM%20A1-1.jpg"
+      "prosjekter/2026_Handle%20With%20Care/IMG_3609.JPG"
     ],
     "tittel": "Handle With Care",
     "kategori": "Diplomprosjekt",
-    "år": 2026
+    "år": 2026,
+    "tekst": "I tiår har Oslo benyttet midlertidige, modulære enheter for å møte barnehagekapasitet. Disse midlertidige enhetene har i praksis blitt permanente. Samtidig finnes det ledige, forsømte bygg i byens bygningsmasse – oversett eller planlagt for riving – til tross for sitt potensial.\n\nDette diplomprosjektet argumenterer for at disse ledige byggene kan bli meningsfulle alternativer til de midlertidige enhetene som huser barnehagene i dag. Med «Garderobebygget» som case-studie undersøker prosjektet de romlige, materielle og historiske kvalitetene i bygget, og hvordan disse kan støtte etableringen av en permanent barnehage. Prosjektet viser at adaptiv gjenbruk ikke bare er en strategi, men en form for omsorg – en måte å skape miljøer for barn og lokalsamfunnet på, samtidig som byens arkitektoniske ressurser bevares og vitaliseres."
+  },
+  {
+    "id": "2025_Under Pressure",
+    "cover": "prosjekter/2025_Under%20Pressure/241202_CROSS-2-1.jpg",
+    "bilder": [
+      "prosjekter/2025_Under%20Pressure/241202_CROSS-2-1.jpg",
+      "prosjekter/2025_Under%20Pressure/241202_PLAN-1-1.jpg",
+      "prosjekter/2025_Under%20Pressure/241203_FRONT_1.150_TEXTURED-1.jpg",
+      "prosjekter/2025_Under%20Pressure/Binder1.pdf_Side_07.jpg",
+      "prosjekter/2025_Under%20Pressure/Binder1.pdf_Side_12.jpg",
+      "prosjekter/2025_Under%20Pressure/Binder1.pdf_Side_15.jpg",
+      "prosjekter/2025_Under%20Pressure/Binder1.pdf_Side_18.jpg"
+    ],
+    "tittel": "Under Pressure",
+    "kategori": "Architecture",
+    "i samarbeid med": "Tonje Vestrheim",
+    "år": 2025,
+    "tekst": "Overskuddsmasser er utgravde, ubrukte masser fra et byggeprosjekt. Disse massene består av jord, stein, leire og andre materialer. I 2021 ble 12 millioner tonn jordmasser fjernet fra byggeplasser. På grunn av lokale reguleringer behandles disse massene vanligvis som forurenset avfall og deponeres på fyllplasser. En nylig FN-rapport (Global Resources Outlook 2024) fremhever at den voksende bruken av ressurser som stein og sand er i ferd med å bli en tredje stor miljøutfordring ved siden av tap av biologisk mangfold og klimaendringer.\n\nSpørsmålet kan derfor ikke lenger være om vi kan bygge med overskuddsmasser, men heller hvordan vi kan implementere disse massene i samtidens byggevirksomhet på en måte som er bærekraftig, økonomisk levedyktig og i tråd med gjeldende byggestandarder og -praksis. Prosjekttittelen «Under Pressure» refererer både til behovet for en diskusjon om byggevirksomhet, og til et materiale klart til å entre debatten.\n\nVi ønsker at prosjektet skal være et laboratorium for å utforske en materialform som kan passe inn i den nordiske konteksten, men som også bidrar til å bygge det neste kapittelet for Fornebu – bokstavelig talt."
   },
   {
     "id": "2025_Tabuno",
@@ -63,7 +100,64 @@
     "tittel": "Tabuno",
     "kategori": "Interiør",
     "i samarbeid med": "Dien Nguyen",
-    "år": 2025
+    "år": 2025,
+    "tekst": ""
+  },
+  {
+    "id": "2025_Serve Table",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Serve Table",
+    "kategori": "Møbel",
+    "år": 2025,
+    "tekst": ""
+  },
+  {
+    "id": "2025_Pavilion Assembly Manual",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Pavilion Assembly Manual",
+    "kategori": "Publikasjon",
+    "år": 2025,
+    "tekst": ""
+  },
+  {
+    "id": "2025_Pavilion Assembly",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Pavilion Assembly",
+    "kategori": "Paviljong",
+    "år": 2025,
+    "tekst": ""
+  },
+  {
+    "id": "2025_Cultura+ Ultima Music Festival",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Cultura+ Ultima Music Festival",
+    "kategori": "Paviljong",
+    "i samarbeid med": "Norges Musikkhøgskole (NMH)",
+    "år": 2025,
+    "tekst": "Ultima Sonic Shack; en musikk- og konsertpaviljong skapt for Ultima – Oslo Contemporary Music Festival, i samarbeid med studenter fra Norges Musikkhøgskole (NMH). Den vil være vertskap for offentlige arrangementer på Tigerplassen (Oslo S) i september 2025, før den demonteres og videreformidles til sin neste bruker."
+  },
+  {
+    "id": "2025_Cultura+ Construction Manuals",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Cultura+ Construction Manuals",
+    "kategori": "Konstruksjonssystem",
+    "i samarbeid med": "MiA Museene i Akershus, SWECO, Akershus Fylkeskommune",
+    "år": 2025,
+    "tekst": "Utviklet av Circular Prototyping-studioet ved Oslo School of Architecture and Design (AHO), er Cultura+ et sirkulært konstruksjonssystem utformet for å forlenge levetiden til midlertidige strukturer. Utviklet i tett dialog med førstegenerasjonsbrukerne – Ultima Oslo Contemporary Music Festival og AHOs program for landskapsarkitektur – svarer konseptet på ulike programmatiske behov og muliggjør fremtidig gjenbruk gjennom romlig tilpasningsdyktighet og en design-for-demontering-strategi. Detaljutformingen henter inspirasjon fra tradisjonelle trekonstruksjonsteknikker, informert gjennom tett samarbeid med MiA Museene i Akershus, og ble ingeniørfaglig støttet av SWECO. Alt treverk er lokalt innkjøpt, og det meste er blåved – soppangrepet, men bærende – levert av Akershus Fylkeskommune."
+  },
+  {
+    "id": "2025_Cultura+ AHO Landscape Lab",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Cultura+ AHO Landscape Lab",
+    "kategori": "Paviljong",
+    "år": 2025,
+    "tekst": "AHO Urban LandLAB; en verktøyoppbevaring og arbeidsstasjon som støtter undervisningsaktiviteter i AHOs program for landskapsarkitektur. Plassert på sørsiden av AHO-campus markerer denne paviljongen det første steget i transformasjonen av området til et aktivt utendørsrom for praktisk arkitekturarbeid."
   },
   {
     "id": "2024_Wilds Minne Skole",
@@ -77,6 +171,55 @@
     "tittel": "Wilds Minne Skole",
     "kategori": "3D-printet betong",
     "i samarbeid med": "Knut Magnus Baustad, Mechatronics Innovation Lab",
-    "år": 2024
+    "år": 2024,
+    "tekst": ""
+  },
+  {
+    "id": "2024_Engagement Ring",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Engagement Ring",
+    "kategori": "Smykke",
+    "i samarbeid med": "Sigurd Shaba",
+    "år": 2024,
+    "tekst": "Designet og formet for hånd, støpt av Sigurd Shaba."
+  },
+  {
+    "id": "2024_Along Stone Fences",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Along Stone Fences",
+    "kategori": "Arkitektur",
+    "i samarbeid med": "Brage Hognestad Hasler",
+    "år": 2024,
+    "tekst": "Plassert ved enden av veien i Hoddevik, Norge, er dette arkitekturprosjektet utformet som et reisemål integrert i det naturlige og kulturelle landskapet. Med inspirasjon fra den tradisjonelle norske klynge-typologien speiler det de kommunale arrangementene fra historiske bosetninger. Prosjektet inkorporerer de intime utendørsrommene fra madeiriansk arkitektur og vektlegger bærekraft og miljøsensitivitet ved å støtte seg på eksisterende infrastruktur, minimere inngrep i landskapet og redusere fotavtrykket. I sin kjerne fremmer prosjektet fellesskap, og tilbyr et sted der fastboende og besøkende kan samles og ta del i Hoddeviks rike natur- og kulturaktiviteter."
+  },
+  {
+    "id": "2023_Maxxi Museum",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Maxxi Museum",
+    "kategori": "Modell",
+    "i samarbeid med": "Resell+Nicca",
+    "år": 2023,
+    "tekst": "Modell laget for Resell+Nicca, som oppnådde 3. plass i konkurransen om utvidelsen av Zaha Hadid Maxxi Museum i Roma. Alle foto av Resell+Nicca."
+  },
+  {
+    "id": "2023_Display Table",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Display Table",
+    "kategori": "Møbel",
+    "år": 2023,
+    "tekst": ""
+  },
+  {
+    "id": "2022_Stall Søndre",
+    "cover": null,
+    "bilder": [],
+    "tittel": "Stall Søndre",
+    "kategori": "Arkitektur",
+    "år": 2022,
+    "tekst": ""
   }
 ]
