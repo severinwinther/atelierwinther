@@ -159,8 +159,14 @@
   },
   {
     "id": "2025_Cultura+ Construction Manuals",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2025_Cultura%2B%20Construction%20Manuals/page1-01.jpg",
+    "bilder": [
+      "prosjekter/2025_Cultura%2B%20Construction%20Manuals/page1-01.jpg",
+      "prosjekter/2025_Cultura%2B%20Construction%20Manuals/page40-40.jpg",
+      "prosjekter/2025_Cultura%2B%20Construction%20Manuals/page41-41.jpg",
+      "prosjekter/2025_Cultura%2B%20Construction%20Manuals/page47-47.jpg",
+      "prosjekter/2025_Cultura%2B%20Construction%20Manuals/page56-56.jpg"
+    ],
     "tittel": "Cultura+ Construction Manuals",
     "kategori": "Konstruksjonssystem",
     "i samarbeid med": "MiA Museene i Akershus, SWECO, Akershus Fylkeskommune",
