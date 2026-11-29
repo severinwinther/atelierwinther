@@ -325,12 +325,13 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   gap: 8px;
   margin-bottom: var(--row-gap);
   opacity: 0.1;
-  transition: opacity 0.5s ease;
+  filter: grayscale(1);
+  transition: opacity 0.5s ease, filter 0.5s ease;
 }
 .project-images:last-child { margin-bottom: 0; }
 
 /* Active row: synlig, ingen boks */
-.project-images.active { opacity: 1; }
+.project-images.active { opacity: 1; filter: none; }
 
 .img-block {
   width:  var(--img-w);
@@ -940,6 +941,7 @@ function initStudioPage() {
       s.transformOrigin = `50% ${oy.toFixed(1)}%`;
       s.transform = `perspective(${PERSP}px) rotateX(${rot.toFixed(2)}deg)`;
       s.opacity = (1 - Math.min(Math.abs(d) * 1.8, 0.88)).toFixed(3);
+      s.filter = `grayscale(${Math.min(Math.abs(d) * 5, 1).toFixed(3)})`;
     }
     if (!infoOpen) setActive(nearest(y));
     if (sm !== y) requestAnimationFrame(render); else running = false;
