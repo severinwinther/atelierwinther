@@ -169,8 +169,14 @@
   },
   {
     "id": "2025_Cultura+ AHO Landscape Lab",
-    "cover": null,
-    "bilder": [],
+    "cover": "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/A1_105.jpg",
+    "bilder": [
+      "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/A1_105.jpg",
+      "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/A1_202.jpg",
+      "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/AW_03523.jpg",
+      "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/CamScanner%202025-04-02%2014.53_4.jpg",
+      "prosjekter/2025_Cultura%2B%20AHO%20Landscape%20Lab/IMG_9086.jpeg"
+    ],
     "tittel": "Cultura+ AHO Landscape Lab",
     "kategori": "Paviljong",
     "år": 2025,
