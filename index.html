@@ -509,6 +509,16 @@ a.k-assoc-name:hover { color: var(--mid); }
 }
 
 
+/* Kontakt på mobil: én kolonne, byråbeskrivelse under navnet */
+@media (max-width: 680px) {
+  #page-kontakt { padding: 40px 20px 64px; }
+  #page-kontakt.visible { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  #page-kontakt > * { min-width: 0; }
+  .k-assoc-row { grid-template-columns: 1fr; gap: 3px; padding: 12px 0; }
+  .k-assoc-role { font-size: 11px; }
+  .k-award-meta { font-size: 11px; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
