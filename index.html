@@ -286,10 +286,32 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
     font-size: 18px; letter-spacing: 0.03em; flex: 1;
   }
   .mi-year { font-size: 10px; color: var(--mid); font-variant-numeric: tabular-nums; }
+  .mobile-info { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* Stor trykkflate (44 px), uten å gjøre linjen høyere */
   .mi-btn {
-    font-size: 10px; color: var(--mid); background: none;
-    border: none; cursor: pointer; padding: 0;
+    font-size: 18px; line-height: 1; color: var(--fg); background: none;
+    border: none; cursor: pointer;
+    width: 44px; height: 44px; margin: -14px -12px -14px 0;
+    display: flex; align-items: center; justify-content: center;
   }
+
+  /* Arbeid-listen: tittel på egen linje, detaljer under */
+  #page-arbeid { padding-left: 20px; padding-right: 20px; }
+  #page-arbeid .ai-thead { display: none; }
+  #page-arbeid .ai-row {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-areas: "num title year" ". cat cat" ". client client";
+    align-items: baseline; row-gap: 4px; padding: 14px 0;
+  }
+  #page-arbeid .ai-row:hover { background: none; color: var(--fg); margin: 0; padding: 14px 0; }
+  #page-arbeid .ai-row:hover .ai-cat { color: var(--mid); }
+  #page-arbeid .ai-row:hover .ai-num { color: var(--mid); }
+  #page-arbeid .ai-num { grid-area: num; }
+  #page-arbeid .ai-title { grid-area: title; font-size: 19px; line-height: 1.1; padding-right: 12px; }
+  #page-arbeid .ai-year { grid-area: year; color: var(--mid); }
+  #page-arbeid .ai-cat { grid-area: cat; }
+  #page-arbeid .ai-client { grid-area: client; font-size: 11px; color: var(--mid); }
+  #page-arbeid .ai-client.empty { display: none; }
   .info-strip { bottom: 49px; }
   .info-strip.open { max-height: calc(88vh - 49px); }
   .info-strip-inner {
@@ -763,7 +785,7 @@ function initStudioPage() {
 
       /* Pil-toggle */
       document.getElementById('expand-btn')?.addEventListener('click', toggleInfo);
-      document.getElementById('mi-btn')?.addEventListener('click', toggleInfo);
+      document.getElementById('mobile-info')?.addEventListener('click', toggleInfo); /* hele linjen er trykkbar */
     }, 180);
   }
 
@@ -1010,7 +1032,7 @@ function initArbeidPage() {
       `<span class="ai-num">${p.num}</span>` +
       `<span class="ai-title">${p.title}</span>` +
       `<span class="ai-cat">${p.tags.map(t=>`<span>${t}</span>`).join('')}</span>` +
-      `<span class="ai-client">${p.client}</span>` +
+      `<span class="ai-client${/^[\s—–-]*$/.test(p.client || '') ? ' empty' : ''}">${p.client}</span>` +
       `<span class="ai-year">${p.year}</span>`;
     list.appendChild(row);
   });
