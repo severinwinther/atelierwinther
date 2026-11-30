@@ -2,6 +2,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Winther</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/merke/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
@@ -45,11 +48,11 @@ header {
   font-size: 11px; color: var(--mid);
 }
 .wordmark {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 28px; letter-spacing: 0.06em;
+  display: flex; align-items: center;
   color: var(--fg); text-decoration: none;
   cursor: pointer;
 }
+.wordmark svg { display: block; height: 24px; width: auto; fill: currentColor; }
 nav { display: flex; gap: 3px; justify-content: flex-end; }
 .nav-pill {
   font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
@@ -256,7 +259,7 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
   /* Header: logo til venstre på én linje, meny til høyre */
   header { grid-template-columns: auto 1fr; gap: 12px; padding: 0 16px; }
   .hdr-left { display: none; }
-  .wordmark { font-size: 22px; white-space: nowrap; }
+  .wordmark svg { height: 20px; }
   .nav-pill { font-size: 10px; padding: 4px 7px; }
   .nav-ext, .nav-sep { display: none; }
 
@@ -490,7 +493,7 @@ a.k-assoc-name:hover { color: var(--mid); }
 <!-- ── HEADER ── -->
 <header>
   <div class="hdr-left"></div>
-  <a class="wordmark" data-page="studio">ATELIER WINTHER</a>
+  <a class="wordmark" data-page="studio" aria-label="Atelier Winther" title="Atelier Winther"><svg viewBox="0 0 18.2 8" aria-hidden="true" focusable="false"><path d="M0.150 8.000A0.150 0.150 0 0 1 0.000 7.850L0.000 4.062A0.150 0.150 0 0 1 0.044 3.956L3.956 0.044A0.150 0.150 0 0 1 4.062 0.000L6.250 0.000A0.150 0.150 0 0 1 6.400 0.150L6.400 7.850A0.150 0.150 0 0 1 6.250 8.000L4.550 8.000A0.150 0.150 0 0 1 4.400 7.850L4.400 6.800A0.497 0.497 0 0 0 3.551 6.449L2.044 7.956A0.150 0.150 0 0 1 1.938 8.000ZM7.400 0.150A0.150 0.150 0 0 1 7.550 0.000L9.250 0.000A0.150 0.150 0 0 1 9.400 0.150L9.400 1.200A0.497 0.497 0 0 0 10.249 1.551L11.756 0.044A0.150 0.150 0 0 1 11.862 0.000L13.650 0.000A0.150 0.150 0 0 1 13.800 0.150L13.800 1.200A0.497 0.497 0 0 0 14.649 1.551L16.156 0.044A0.150 0.150 0 0 1 16.262 0.000L18.050 0.000A0.150 0.150 0 0 1 18.200 0.150L18.200 3.938A0.150 0.150 0 0 1 18.156 4.044L14.244 7.956A0.150 0.150 0 0 1 14.138 8.000L11.950 8.000A0.150 0.150 0 0 1 11.800 7.850L11.800 6.800A0.497 0.497 0 0 0 10.951 6.449L9.444 7.956A0.150 0.150 0 0 1 9.338 8.000L7.550 8.000A0.150 0.150 0 0 1 7.400 7.850Z"/></svg></a>
   <nav>
     <a class="nav-pill" data-page="studio">Studio</a>
     <a class="nav-pill" data-page="arbeid">Arbeid</a>
