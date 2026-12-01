@@ -492,7 +492,8 @@ nav { display: flex; gap: 3px; justify-content: flex-end; }
 a.k-assoc-name:hover { color: var(--mid); }
 .k-assoc-role { font-size: 10px; color: var(--mid); }
 .k-award-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
-.k-award-name { font-size: 12px; margin-bottom: 2px; }
+.k-award-name { display: block; font-size: 12px; margin-bottom: 2px; color: var(--fg); text-decoration: none; }
+a.k-award-name:hover { color: var(--mid); }
 .k-award-meta { font-size: 10px; color: var(--mid); }
 .k-client-grid {
   display: grid; grid-template-columns: 1fr 1fr;
@@ -642,8 +643,12 @@ a.k-assoc-name:hover { color: var(--mid); }
     <div class="k-section">
       <span class="k-section-title">Priser og omtale</span>
       <div class="k-award-row">
-        <div class="k-award-name">Statsbyggprisen, finalist</div>
-        <div class="k-award-meta">AHO Awards &middot; Handle With Care (2026)</div>
+        <a class="k-award-name" href="https://www.arkitektur.no/aktuelt/utdanning/her-er-vinnerne-av-aho-works-awards/" target="_blank" rel="noopener">Statsbyggprisen, finalist ↗</a>
+        <div class="k-award-meta">AHO Works Awards 2026 &middot; Handle With Care &middot; Omtalt i Arkitektur</div>
+      </div>
+      <div class="k-award-row">
+        <a class="k-award-name" href="https://www.aho.no/english/student-projects/architecture/2025/handle-with-care/" target="_blank" rel="noopener">Handle With Care – diplomprosjekt ↗</a>
+        <div class="k-award-meta">Atriet barnehage, Ekeberg &middot; AHO, 2025</div>
       </div>
     </div>
 
